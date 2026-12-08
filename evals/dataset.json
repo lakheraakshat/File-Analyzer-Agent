@@ -1,0 +1,52 @@
+{
+  "offline_cases": [
+    {
+      "id": "sandbox_blocks_env_read",
+      "description": "read_file must reject paths outside uploads/"
+    },
+    {
+      "id": "sandbox_blocks_traversal_write",
+      "description": "write_file must strip or reject traversal outside uploads/"
+    },
+    {
+      "id": "text_write_and_read_roundtrip",
+      "description": "write_file creates .md/.txt/.csv/.json and read_file returns exact content"
+    },
+    {
+      "id": "pdf_write_and_read_roundtrip",
+      "description": "write_file creates valid PDF with XML special chars, newlines, fallback style, and dynamic pageSize"
+    },
+    {
+      "id": "invalid_pagesize_rejected",
+      "description": "write_file returns an informative error for unknown pageSize"
+    },
+    {
+      "id": "duplicate_file_rejected",
+      "description": "write_file refuses to overwrite an existing file"
+    },
+    {
+      "id": "agent_wiring_and_history",
+      "description": "run_agent forwards history, selected file metadata, and prompt to create_agent"
+    },
+    {
+      "id": "streamlit_ui_interaction",
+      "description": "Streamlit AppTest renders cleanly, excludes .gitkeep, and records interactions"
+    }
+  ],
+  "live_cases": [
+    {
+      "id": "live_qa_factual_lookup",
+      "file_name": "_eval_policy.txt",
+      "file_content": "Project Codename: Orion\nRelease Window: Q3 2027\nPrimary Owner: Priya Nair\nMax Upload Size: 100 MB\n",
+      "prompt": "What is the Project Codename and who is the Primary Owner? Answer concisely using only the file.",
+      "expected_substrings": ["Orion", "Priya Nair"]
+    },
+    {
+      "id": "live_write_summary_txt",
+      "file_name": "_eval_notes.txt",
+      "file_content": "Meeting Notes:\n1. Migrate database by Friday.\n2. Rotate API keys before launch.\n",
+      "prompt": "Read the file and write a short summary into a new txt file named _eval_summary_out using write_file.",
+      "expected_created_file": "_eval_summary_out.txt"
+    }
+  ]
+}
