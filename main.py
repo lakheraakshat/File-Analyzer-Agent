@@ -43,7 +43,7 @@ def format_bytes(size: int) -> str:
 def list_stored_files() -> list[Path]:
     """Return all regular files in UPLOAD_DIR sorted by newest modified first."""
     UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-    files = [p for p in UPLOAD_DIR.iterdir() if p.is_file()]
+    files = [p for p in UPLOAD_DIR.iterdir() if p.is_file() and p.name != ".gitkeep"]
     files.sort(key=lambda p: p.stat().st_mtime, reverse=True)
     return files
 
